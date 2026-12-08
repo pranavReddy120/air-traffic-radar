@@ -26,6 +26,14 @@ Over the [OpenSky](https://github.com/openskynetwork/osky-sample) raw sample (30
 
 A C++ port of the hot path (`cpp/`) is diffed against the Python output frame by frame.
 
+## What you need
+
+- A Raspberry Pi (a 3 A+ is enough)
+- An RTL-SDR USB dongle and a 1090 MHz antenna
+- [readsb](https://github.com/wiedehopf/readsb) on the Pi, which turns the radio signal into raw frames
+
+No radio? The OpenSky sample below replays a real recording through the same decoder.
+
 ## Running it
 
 ```bash
