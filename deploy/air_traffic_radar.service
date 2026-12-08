@@ -1,0 +1,27 @@
+# air_traffic_radar on the window box: the decoder, reading readsb on the same Pi and
+# serving /api/state to the network -- the desk unit, and any browser.
+#
+# Installed by deploy/deploy_pi.sh, which fills in the @...@ placeholders.
+# By hand:
+#     sudo cp air_traffic_radar.service /etc/systemd/system/
+#     sudo systemctl daemon-reload
+#     sudo systemctl enable --now air_traffic_radar
+#     journalctl -u air_traffic_radar -f            # watch it
+
+[Unit]
+Description=air_traffic_radar ADS-B decoder and radar server
+# readsb is the radio front end. Starting after it is a courtesy, not a
+# requirement: source.live() retries until port 30002 answers.
+After=network-online.target readsb.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@DIR@/.venv/bin/python scripts/serve.py --live localhost --bind 0.0.0.0 --port 5000 --lat @LAT@ --lon @LON@ --range @RANGE@ --log-dir @DIR@/data/sightings @EXTRA@
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

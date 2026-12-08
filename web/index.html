@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!--
+  index.html -- the browser radar.
+
+  No React, no npm, no bundler, no build step. One file, vanilla JavaScript,
+  inline SVG. That is a decision rather than laziness: the deliverable in this
+  repository is the decoder, and a package.json at the top of the tree files
+  the whole thing under "web project" before anyone reaches the benchmarks.
+  It also keeps the clone-to-running path at three commands.
+
+  Everything on this page arrives from one endpoint, /api/state, polled once a
+  second. The page does no decoding, holds no aircraft state of its own, and
+  could not reach the decoder if it wanted to -- exactly like the firmware
+  will not be able to, over a UART, in phase 4.
+
+  It also does no geodesy. Each aircraft arrives carrying a bearing and a
+  distance already worked out in Python, so the only maths here is polar to
+  cartesian, which is the same three lines the microcontroller will run.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>air_traffic_radar</title>
+<style>
+  /* Phosphor green on black, because a radar scope is the thing this is a
+     prototype of. The 1.28" round panel in phase 4 renders the same palette
+     and the same geometry, so choosing it here is a rehearsal rather than a
+     decoration. No web fonts: the Pi serves this page offline. */
+  :root{
+    --bg:#040A07; --panel:#071310; 
+    --rule:#123A25; --dim:#1E7A4B; --mid:#2FA366;
+    --green:#46E08A; --hot:#B9FFD6; --amber:#E8B54A; --red:#FF6B6B;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--green);
+    font-family:var(--mono);font-size:13px;line-height:1.5;
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+
+  /* ── top bar ────────────────────────────────────────────────────── */
+  header{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:8px 14px;border-bottom:1px solid var(--rule);flex:none;
+  }
+  .brand{font-weight:700;letter-spacing:.22em;color:var(--hot)}
+  .badge{
+    border:1px solid var(--dim);border-radius:2px;padding:2px 8px;
+    font-size:11px;letter-spacing:.1em;color:var(--green);
+  }
+  .badge.live{border-color:var(--amber);color:var(--amber)}
+  .stats{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;color:var(--dim)}
+  .stats b{color:var(--green);font-weight:500;font-variant-numeric:tabular-nums}
+
+  /* ── layout ─────────────────────────────────────────────────────── */
+  main{flex:1;display:flex;min-height:0}
+  #scope-pane{
+    flex:1;min-width:0;display:flex;align-items:center;justify-content:center;
+    padding:10px;position:relative;
+  }
+  aside{
+    width:340px;flex:none;border-left:1px solid var(--rule);
+    display:flex;flex-direction:column;min-height:0;background:var(--panel);
+  }
+
+  /* ── scope ──────────────────────────────────────────────────────── */
+  svg#scope{width:100%;height:100%;max-height:100%;display:block}
+  .ring{fill:none;stroke:var(--rule);stroke-width:1}
+  .ring.outer{stroke:var(--dim)}
+  .spoke{stroke:var(--rule);stroke-width:1}
+  .ringlabel,.compass{
+    fill:var(--dim);font-size:13px;font-family:var(--mono);
+  }
+  .compass{fill:var(--mid);font-size:16px;letter-spacing:.1em}
+  #sweep{transform-origin:0 0;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){#sweep{animation:none;opacity:.25}}
+
+  .ac{cursor:pointer;transition:transform .95s linear}
+  .ac .body{fill:var(--green)}
+  .ac .tag{
+    fill:var(--mid);font-size:11px;font-family:var(--mono);
+    paint-order:stroke;stroke:var(--bg);stroke-width:3px;
+  }
+  .ac.sel .body{fill:var(--hot)}
+  .ac.sel .tag{fill:var(--hot)}
+  .ac.sel .halo{fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.7}
+  .ac:hover .body{fill:var(--hot)}
+
+  /* ── overhead panel ─────────────────────────────────────────────── */
+  .pane{padding:12px 14px;border-bottom:1px solid var(--rule)}
+  .pane h2{
+    margin:0 0 8px;font-size:10px;font-weight:400;letter-spacing:.2em;
+    color:var(--dim);text-transform:uppercase;
+  }
+  #art{
+    width:100%;height:110px;display:flex;align-items:center;
+    justify-content:center;margin-bottom:10px;
+  }
+  #art img,#art svg{max-width:100%;max-height:110px;display:block}
+  .cs{
+    font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--hot);
+    line-height:1.1;
+  }
+  .op{color:var(--mid);margin-bottom:10px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+  .kv dt{color:var(--dim)}
+  .kv dd{margin:0;color:var(--green);font-variant-numeric:tabular-nums}
+  .none{color:var(--dim);font-style:italic}
+  .pin{
+    float:right;font-size:10px;letter-spacing:.12em;color:var(--amber);
+    border:1px solid var(--amber);border-radius:2px;padding:1px 6px;
+    cursor:pointer;background:none;font-family:var(--mono);
+  }
+
+  /* ── list ───────────────────────────────────────────────────────── */
+  #list-pane{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+  #list{overflow-y:auto;flex:1;margin:0 -14px;padding:0 6px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{
+    text-align:right;color:var(--dim);font-weight:400;font-size:10px;
+    letter-spacing:.12em;padding:0 8px 4px;position:sticky;top:0;
+    background:var(--panel);
+  }
+  th:first-child,td:first-child{text-align:left}
+  td{
+    padding:3px 8px;font-variant-numeric:tabular-nums;text-align:right;
+    border-bottom:1px solid rgba(18,58,37,.5);cursor:pointer;
+  }
+  tr:hover td{background:rgba(70,224,138,.07)}
+  tr.sel td{background:rgba(70,224,138,.13);color:var(--hot)}
+  .nofix{color:var(--dim)}
+
+  @media (max-width:820px){
+    main{flex-direction:column}
+    aside{width:auto;border-left:0;border-top:1px solid var(--rule);max-height:52%}
+    #scope-pane{min-height:320px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">AIR TRAFFIC RADAR</span>
+  <span class="badge" id="mode">connecting</span>
+  <span class="badge" id="src"></span>
+  <div class="stats">
+    <span>TRACKED <b id="s-tracked">0</b></span>
+    <span>WITH FIX <b id="s-fix">0</b></span>
+    <span>MSG <b id="s-msg">0</b></span>
+    <span>DUPES <b id="s-dupe">0</b></span>
+    <span>BAD FIX <b id="s-rej">0</b></span>
+    <span title="Messages whose forwarding receiver blanked the checksum, admitted because the aircraft was already confirmed by a message that carried one">UNVERIFIED <b id="s-unv">0</b></span>
+  </div>
+</header>
+
+<main>
+  <div id="scope-pane">
+    <svg id="scope" viewBox="-1050 -1050 2100 2100" aria-label="Radar scope">
+      <defs>
+        <radialGradient id="sweepfade">
+          <stop offset="0" stop-color="#46E08A" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#46E08A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="grid"></g>
+      <!-- The sweep is decoration, not data. A real scope's beam is where
+           its returns come from; ours arrive whenever the aircraft feels
+           like transmitting. It is here because a radar without one does
+           not read as a radar. -->
+      <path id="sweep" d="M0,0 L1000,0 A1000,1000 0 0,0 866,-500 Z"
+            fill="url(#sweepfade)"/>
+      <g id="blips"></g>
+      <path d="M-14,0 H14 M0,-14 V14" stroke="#2FA366" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <aside>
+    <div class="pane">
+      <h2>Overhead
+        <button class="pin" id="unpin" style="display:none">UNPIN</button>
+      </h2>
+      <div id="art"></div>
+      <div class="cs" id="o-cs">—</div>
+      <div class="op" id="o-op">waiting for the first fix</div>
+      <dl class="kv" id="o-kv"></dl>
+    </div>
+
+    <div class="pane" id="list-pane">
+      <h2>In range, nearest first</h2>
+      <div id="list">
+        <table>
+          <thead><tr>
+            <th>FLIGHT</th><th>TYPE</th><th>DIST</th><th>ALT</th><th>SPD</th><th>TRK</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+let RANGE = 300;        // nautical miles to the outer ring
+let pinned = null;      // ICAO the user clicked, or null for "whatever is nearest"
+let latest = [];
+
+/* ── the one piece of maths on this page ──────────────────────────────
+   Bearing and distance were worked out in Python, in air_traffic_radar/geo.py, so
+   that the browser and the microcontroller cannot end up with two
+   different answers. All that is left is polar to cartesian, and the one
+   thing to get right is that compass bearings run clockwise from north
+   while screen angles run anticlockwise from east. Hence sin for x and
+   MINUS cos for y, not the cos/sin you would write from habit.          */
+const R = 1000;
+function place(bearing, distanceNm) {
+  const r = Math.min(distanceNm / RANGE, 1.06) * R;
+  const t = bearing * Math.PI / 180;
+  return [r * Math.sin(t), -r * Math.cos(t)];
+}
+
+/* ── static furniture ─────────────────────────────────────────────── */
+function drawGrid() {
+  const g = $("grid");
+  let out = "";
+  for (const f of [0.25, 0.5, 0.75, 1]) {
+    out += `<circle class="ring${f === 1 ? " outer" : ""}" cx="0" cy="0" r="${f * R}"/>`;
+    out += `<text class="ringlabel" x="6" y="${-f * R + 18}">${Math.round(f * RANGE)}</text>`;
+  }
+  for (let b = 0; b < 360; b += 30) {
+    const [x, y] = place(b, RANGE);
+    out += `<line class="spoke" x1="0" y1="0" x2="${x}" y2="${y}"/>`;
+  }
+  for (const [b, label] of [[0, "N"], [90, "E"], [180, "S"], [270, "W"]]) {
+    const [x, y] = place(b, RANGE * 1.07);
+    out += `<text class="compass" x="${x}" y="${y}" text-anchor="middle"
+             dominant-baseline="middle">${label}</text>`;
+  }
+  g.innerHTML = out;
+}
+
+/* ── the scope ────────────────────────────────────────────────────── */
+/* Labelling every blip turns the busy half of the scope into a smear -- and
+   the busy half is the half you care about. Real ATC displays solve this
+   with leader lines and manual declutter; this does the cheap version.
+
+   Walk outward from the receiver and place a label only where nothing has
+   been labelled nearby yet. Aircraft that have not said their callsign are
+   skipped entirely, since a hex address on the scope tells you nothing the
+   list panel does not. The selected aircraft is always labelled. */
+const LABEL_CLEARANCE = 100;   // in scope units, where the outer ring is 1000
+
+function drawBlips(aircraft, selected) {
+  const g = $("blips");
+  const seen = new Set();
+  const placed = [];
+
+  for (const a of aircraft) {
+    if (a.distance_nm === null || a.distance_nm > RANGE * 1.05) continue;
+    seen.add(a.icao);
+
+    let el = g.querySelector(`[data-icao="${a.icao}"]`);
+    if (!el) {
+      el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      el.setAttribute("class", "ac");
+      el.dataset.icao = a.icao;
+      // A triangle pointing along the track, a halo for the selected one,
+      // and a label. Drawn once; only the transform changes after that,
+      // which is what lets CSS glide it between polls instead of jumping.
+      el.innerHTML =
+        `<circle class="halo" r="17"/>` +
+        `<path class="body" d=""/>` +
+        `<text class="tag" x="14" y="-6"></text>` +
+        `<text class="tag" x="14" y="8"></text>`;
+      el.addEventListener("click", ev => {
+        ev.stopPropagation();
+        pinned = pinned === a.icao ? null : a.icao;
+        render();
+      });
+      g.appendChild(el);
+    }
+
+    const [x, y] = place(a.bearing_deg, a.distance_nm);
+    el.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+    el.classList.toggle("sel", selected && a.icao === selected.icao);
+
+    // No track means no direction to point in, so it becomes a plain dot
+    // rather than a triangle guessing at north.
+    const body = el.querySelector(".body");
+    body.setAttribute("d",
+      a.track_deg === null ? "M0,0 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+                           : "M0,-11 L7,8 L0,4 L-7,8 Z");
+    body.setAttribute("transform",
+      a.track_deg === null ? "" : `rotate(${a.track_deg})`);
+
+    const isSelected = selected && a.icao === selected.icao;
+    let label = isSelected;
+    if (!label && a.callsign) {
+      label = placed.every(p => Math.hypot(p[0] - x, p[1] - y) >= LABEL_CLEARANCE);
+    }
+    if (label) placed.push([x, y]);
+
+    const tags = el.querySelectorAll(".tag");
+    tags[0].textContent = label ? (a.callsign || a.icao) : "";
+    tags[1].textContent = label && a.altitude_ft
+      ? "FL" + String(Math.round(a.altitude_ft / 100)).padStart(3, "0") : "";
+  }
+
+  for (const el of [...g.children]) {
+    if (!seen.has(el.dataset.icao)) el.remove();
+  }
+}
+
+/* ── the overhead panel ───────────────────────────────────────────── */
+let artKey = null;
+
+function drawPanel(a) {
+  $("unpin").style.display = pinned ? "" : "none";
+
+  if (!a) {
+    $("o-cs").textContent = "—";
+    $("o-op").textContent = "nothing in range yet";
+    $("o-kv").innerHTML = "";
+    $("art").innerHTML = "";
+    artKey = null;
+    return;
+  }
+
+  $("o-cs").textContent = a.callsign || a.icao;
+  /* Three different reasons the operator can be blank, and saying which is
+     the difference between an honest display and one that looks broken. An
+     aircraft repeats its callsign every few seconds, so "not heard yet" is
+     usually a matter of waiting. */
+  let op;
+  if (a.operator) op = a.operator;
+  else if (a.operator_icao) op = `<span class="none">${a.operator_icao}, not in the name table</span>`;
+  else if (a.callsign) op = `<span class="none">not an airline flight</span>`;
+  else op = `<span class="none">no callsign heard yet</span>`;
+  $("o-op").innerHTML = op;
+
+  const row = (k, v) => v === null || v === undefined || v === ""
+    ? `<dt>${k}</dt><dd class="none">—</dd>`
+    : `<dt>${k}</dt><dd>${v}</dd>`;
+
+  /* How the picture was chosen, spelled out so it can be checked against
+     what is really flying: type code from the registry, the family it was
+     grouped into, and the file that won -- or why nothing did. */
+  let pic;
+  if (a.art_file) pic = `${a.art_file} <span class="none">(${a.art_level})</span>`;
+  else if (!a.type_code) pic = `<span class="none">no type known, schematic</span>`;
+  else if (!a.art_family) pic = `<span class="none">${a.type_code} not in any family, schematic</span>`;
+  else pic = `<span class="none">no ${a.operator_icao || "unknown-airline"} ${a.art_family}, schematic</span>`;
+
+  $("o-kv").innerHTML =
+    row("Aircraft", a.model) +
+    row("Type", a.type_code ? a.type_code + (a.art_family ? ` <span class="none">· ${a.art_family}</span>` : "") : null) +
+    row("Picture", pic) +
+    row("Registration", a.registration) +
+    row("ICAO", a.icao) +
+    row("Altitude", a.altitude_ft ? a.altitude_ft.toLocaleString() + " ft" : null) +
+    row("Speed", a.ground_speed_kt ? Math.round(a.ground_speed_kt) + " kt" : null) +
+    row("Track", a.track_deg === null ? null : String(Math.round(a.track_deg)).padStart(3, "0") + "°") +
+    row("Climb", a.vertical_rate_fpm ? (a.vertical_rate_fpm > 0 ? "+" : "") + a.vertical_rate_fpm.toLocaleString() + " ft/min" : null) +
+    row("Range", a.distance_nm === null ? null : a.distance_nm + " NM, brg " + String(Math.round(a.bearing_deg)).padStart(3, "0")) +
+    row("Position", a.position_source ? a.position_source + " decode" : null) +
+    row("Last heard", a.age_s + " s ago");
+
+  /* The display mirrors the aircraft to match its actual heading, which is
+     the decision the whole artwork pipeline was built around. Easterly
+     tracks face right. The livery route does the flip server-side so the
+     titles are laid out afterwards and stay readable; a photograph would
+     need the firmware's mirror-a-rectangle-back trick, which is why it is
+     drawn unmirrored here for now. */
+  const east = a.track_deg !== null && a.track_deg > 0 && a.track_deg < 180;
+  const key = [a.art, a.operator_icao, east].join("|");
+  if (key !== artKey) {
+    artKey = key;
+    $("art").innerHTML = a.art
+      ? `<img src="/api/art/${a.art}.png" alt="">`
+      : `<img src="/api/livery/${a.operator_icao || "ZZZ"}.svg${east ? "?mirror=1" : ""}" alt="">`;
+  }
+}
+
+/* ── the list ─────────────────────────────────────────────────────── */
+function drawList(aircraft, selected) {
+  $("rows").innerHTML = aircraft.slice(0, 60).map(a => {
+    const sel = selected && a.icao === selected.icao ? " class=\"sel\"" : "";
+    const cls = a.distance_nm === null ? " class=\"nofix\"" : "";
+    return `<tr${sel} data-icao="${a.icao}"><td${cls}>${a.callsign || a.icao}</td>` +
+      `<td${a.art ? "" : " class=\"nofix\""}>${a.type_code || "—"}</td>` +
+      `<td>${a.distance_nm === null ? "—" : a.distance_nm}</td>` +
+      `<td>${a.altitude_ft ? a.altitude_ft.toLocaleString() : "—"}</td>` +
+      `<td>${a.ground_speed_kt ? Math.round(a.ground_speed_kt) : "—"}</td>` +
+      `<td>${a.track_deg === null ? "—" : String(Math.round(a.track_deg)).padStart(3, "0")}</td></tr>`;
+  }).join("");
+}
+
+$("rows").addEventListener("click", ev => {
+  const tr = ev.target.closest("tr");
+  if (!tr) return;
+  pinned = pinned === tr.dataset.icao ? null : tr.dataset.icao;
+  render();
+});
+$("unpin").addEventListener("click", () => { pinned = null; render(); });
+$("scope").addEventListener("click", () => { pinned = null; render(); });
+
+/* ── glue ─────────────────────────────────────────────────────────── */
+function render() {
+  // The server already sorted by distance, so "nearest" is just the first
+  // one that actually has a fix.
+  const withFix = latest.filter(a => a.distance_nm !== null);
+  const selected = pinned
+    ? latest.find(a => a.icao === pinned) || null
+    : withFix[0] || null;
+
+  drawBlips(latest, selected);
+  drawPanel(selected);
+  drawList(latest, selected);
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state");
+    const d = await r.json();
+
+    if (d.receiver.range_nm !== RANGE) { RANGE = d.receiver.range_nm; drawGrid(); }
+
+    $("mode").textContent = d.mode;
+    $("mode").className = "badge" + (d.mode.startsWith("LIVE") ? " live" : "");
+    $("src").textContent = d.source + (d.speed !== 1 ? `  ${d.speed}x` : "  1x");
+
+    const s = d.stats;
+    $("s-tracked").textContent = s.tracked.toLocaleString();
+    $("s-fix").textContent = d.aircraft.filter(a => a.lat !== null).length;
+    $("s-msg").textContent = s.messages.toLocaleString();
+    $("s-dupe").textContent = s.duplicates_dropped.toLocaleString();
+    $("s-rej").textContent = s.rejected.toLocaleString();
+    $("s-unv").textContent = (s.unverified_admitted || 0).toLocaleString();
+
+    latest = d.aircraft;
+    render();
+  } catch (e) {
+    $("mode").textContent = "no server";
+  }
+}
+
+drawGrid();
+poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,974 @@
+<meta charset="utf-8">
+<title>What the Planes Said</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+/* ───────────────────────────────────────────────────────────
+   Palette: aeronautical chart stock. Pale warm-neutral paper,
+   navy linework, chart magenta as the one accent. Phosphor
+   green is quarantined to the scope, where it belongs.
+   ─────────────────────────────────────────────────────────── */
+:root{
+  --paper:#EAEBE5;
+  --paper-2:#E1E3DB;
+  --plate:#F3F4EF;
+  --ink:#14202A;
+  --ink-2:#55636E;
+  --ink-3:#7C8891;
+  --rule:#C7CBC2;
+  --rule-2:#D7DAD2;
+  --magenta:#B51D5C;
+  --magenta-wash:#F0DCE5;
+  --amber:#96600A;
+  --scope:#04100A;
+  --scope-rule:#123A25;
+  --phosphor:#46E08A;
+  --phosphor-dim:#1E7A4B;
+
+  --shadow:0 1px 0 rgba(20,32,42,.06), 0 12px 30px -18px rgba(20,32,42,.35);
+  --measure:34rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E141A;
+    --paper-2:#141B22;
+    --plate:#161E26;
+    --ink:#E3E7E3;
+    --ink-2:#98A5AC;
+    --ink-3:#6C7A83;
+    --rule:#2A343D;
+    --rule-2:#222B33;
+    --magenta:#F1699E;
+    --magenta-wash:#331824;
+    --amber:#DDA246;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 30px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E141A;
+  --paper-2:#141B22;
+  --plate:#161E26;
+  --ink:#E3E7E3;
+  --ink-2:#98A5AC;
+  --ink-3:#6C7A83;
+  --rule:#2A343D;
+  --rule-2:#222B33;
+  --magenta:#F1699E;
+  --magenta-wash:#331824;
+  --amber:#DDA246;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 30px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem 6rem}
+
+/* ── type roles ─────────────────────────────────────────── */
+h1,h2,h3,.eyebrow,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+h1{
+  font-size:clamp(2.6rem,7vw,4.4rem);
+  font-weight:800;line-height:.98;letter-spacing:-.03em;
+  margin:.2em 0 .35em;text-wrap:balance;
+}
+h2{
+  font-size:clamp(1.4rem,3.2vw,1.95rem);
+  font-weight:700;letter-spacing:-.018em;line-height:1.12;
+  margin:0 0 .5rem;text-wrap:balance;
+}
+h3{
+  font-size:1.02rem;font-weight:700;letter-spacing:-.008em;
+  margin:1.9rem 0 .4rem;
+}
+p{margin:0 0 1.05rem;max-width:var(--measure)}
+.lede{font-size:1.2rem;line-height:1.5;color:var(--ink-2);max-width:40rem}
+.eyebrow{
+  font-size:.68rem;font-weight:700;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--magenta);
+}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+b,strong{font-weight:600;color:var(--ink)}
+a{color:var(--magenta)}
+
+/* ── plates ─────────────────────────────────────────────── */
+.plate{border-top:1px solid var(--rule);padding-top:2.4rem;margin-top:3.4rem}
+.plate-head{
+  display:flex;align-items:baseline;gap:.9rem;
+  margin-bottom:1.4rem;flex-wrap:wrap;
+}
+.plate-tag{
+  font-family:Archivo,sans-serif;font-size:.65rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:2px;padding:.24rem .5rem;
+  white-space:nowrap;
+}
+.plate-head h2{margin:0}
+
+/* ── hero ───────────────────────────────────────────────── */
+header{padding:4.5rem 0 0}
+.stamp{
+  display:flex;gap:.7rem;align-items:center;
+  font-family:Archivo,sans-serif;font-size:.68rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
+}
+.stamp .dot{width:6px;height:6px;border-radius:50%;background:var(--magenta)}
+
+.transform{
+  margin:2.6rem 0 0;border:1px solid var(--rule);background:var(--plate);
+  border-radius:3px;overflow:hidden;box-shadow:var(--shadow);
+}
+.transform-row{padding:1.1rem 1.25rem;border-bottom:1px solid var(--rule-2)}
+.transform-row:last-child{border-bottom:0}
+.transform-label{
+  font-family:Archivo,sans-serif;font-size:.62rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:.4rem;
+}
+.raw{
+  font-family:"IBM Plex Mono",monospace;font-size:clamp(.78rem,2.3vw,1.02rem);
+  letter-spacing:.06em;word-break:break-all;color:var(--ink-2);
+}
+.answer{
+  font-family:Archivo,sans-serif;font-size:clamp(1.1rem,3.4vw,1.55rem);
+  font-weight:700;letter-spacing:-.015em;line-height:1.28;
+}
+.answer em{font-style:normal;color:var(--magenta)}
+
+.figures{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:2.2rem 0 0;border-radius:3px;overflow:hidden;
+}
+.fig{background:var(--plate);padding:.95rem 1rem}
+.fig .n{
+  font-family:Archivo,sans-serif;font-size:1.5rem;font-weight:800;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block;
+}
+.fig .l{
+  font-family:Archivo,sans-serif;font-size:.62rem;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+  margin-top:.2rem;display:block;line-height:1.4;
+}
+
+/* ── message anatomy ────────────────────────────────────── */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.tab{
+  font-family:Archivo,sans-serif;font-size:.72rem;font-weight:600;
+  letter-spacing:.04em;padding:.42rem .75rem;cursor:pointer;
+  background:transparent;color:var(--ink-2);
+  border:1px solid var(--rule);border-radius:2px;
+}
+.tab:hover{border-color:var(--ink-3);color:var(--ink)}
+.tab[aria-selected="true"]{
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+}
+.tab:focus-visible,.ctl:focus-visible,.seg button:focus-visible{
+  outline:2px solid var(--magenta);outline-offset:2px;
+}
+
+.panel{
+  border:1px solid var(--rule);background:var(--plate);
+  border-radius:3px;box-shadow:var(--shadow);overflow:hidden;
+}
+.panel-strip{padding:1.15rem 1.25rem;border-bottom:1px solid var(--rule-2)}
+.bitstrip{display:flex;flex-wrap:wrap;gap:2px;line-height:1}
+.seg-field{
+  display:flex;flex-direction:column;gap:.3rem;cursor:pointer;
+  border:0;background:none;padding:0;text-align:left;
+  border-bottom:2px solid transparent;
+}
+.seg-bits{
+  font-family:"IBM Plex Mono",monospace;font-size:.63rem;font-weight:500;
+  letter-spacing:.02em;word-break:break-all;color:var(--ink-2);
+  padding:.24rem .3rem;border-radius:2px;background:var(--paper-2);
+  transition:background .12s,color .12s;
+}
+.seg-name{
+  font-family:Archivo,sans-serif;font-size:.56rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  padding-left:.3rem;
+}
+.seg-field:hover .seg-bits,.seg-field[aria-pressed="true"] .seg-bits{
+  background:var(--ink);color:var(--paper);
+}
+.seg-field[aria-pressed="true"] .seg-name{color:var(--magenta)}
+.seg-field.f-me[aria-pressed="true"] .seg-bits{background:var(--magenta);color:#fff}
+
+.explain{
+  padding:1rem 1.25rem;background:var(--magenta-wash);
+  border-bottom:1px solid var(--rule-2);
+  font-size:.95rem;line-height:1.5;
+}
+.explain b{font-family:Archivo,sans-serif;font-size:.66rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);
+  display:block;margin-bottom:.15rem}
+.explain p{margin:0;max-width:44rem}
+
+.readout{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:0;background:var(--plate);
+}
+.readout div{padding:.85rem 1.25rem;border-right:1px solid var(--rule-2)}
+.readout div:last-child{border-right:0}
+.readout .k{
+  font-family:Archivo,sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
+.readout .v{
+  font-family:Archivo,sans-serif;font-size:1.12rem;font-weight:700;
+  letter-spacing:-.01em;margin-top:.1rem;font-variant-numeric:tabular-nums;
+}
+
+.alphabet{display:flex;gap:.35rem;flex-wrap:wrap;padding:1.1rem 1.25rem;
+  border-bottom:1px solid var(--rule-2)}
+.glyph{text-align:center;min-width:3rem}
+.glyph .b{font-family:"IBM Plex Mono",monospace;font-size:.6rem;color:var(--ink-3);
+  letter-spacing:.02em}
+.glyph .c{font-family:Archivo,sans-serif;font-size:1.5rem;font-weight:800;
+  line-height:1.1;letter-spacing:-.02em}
+.glyph .c.blank{color:var(--rule)}
+
+/* ── cpr diagram ────────────────────────────────────────── */
+.cpr-fig{
+  border:1px solid var(--rule);background:var(--plate);border-radius:3px;
+  box-shadow:var(--shadow);margin:1.4rem 0;overflow:hidden;
+}
+.cpr-inputs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule-2)}
+.cpr-inputs > div{padding:.9rem 1.25rem;border-right:1px solid var(--rule-2)}
+.cpr-inputs > div:last-child{border-right:0}
+.cpr-inputs .k{
+  font-family:Archivo,sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:.25rem;
+}
+.cpr-inputs .v{font-size:.86rem;color:var(--ink)}
+.cpr-inputs .v b{color:var(--magenta);font-weight:600}
+.drift-wrap{padding:1.15rem 1.25rem;border-bottom:1px solid var(--rule-2)}
+.drift-wrap svg{display:block;width:100%;height:auto;margin-top:.6rem}
+.cpr-answer{padding:1rem 1.25rem}
+@media (max-width:560px){.cpr-inputs{grid-template-columns:1fr}
+  .cpr-inputs > div{border-right:0;border-bottom:1px solid var(--rule-2)}}
+
+/* ── scope ──────────────────────────────────────────────── */
+.scope-shell{
+  background:var(--scope);border-radius:4px;overflow:hidden;
+  border:1px solid var(--scope-rule);margin:1.5rem 0 0;
+  box-shadow:0 20px 50px -30px rgba(0,0,0,.9);
+}
+.scope-bar{
+  display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+  padding:.7rem .9rem;border-bottom:1px solid var(--scope-rule);
+}
+.ctl{
+  font-family:Archivo,sans-serif;font-size:.7rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--phosphor);
+  border:1px solid var(--phosphor-dim);border-radius:2px;
+  padding:.4rem .8rem;cursor:pointer;min-width:5.2rem;
+}
+.ctl:hover{background:var(--phosphor-dim);color:var(--scope)}
+.seg{display:flex;border:1px solid var(--scope-rule);border-radius:2px;overflow:hidden}
+.seg button{
+  font-family:Archivo,sans-serif;font-size:.68rem;font-weight:700;
+  background:transparent;color:var(--phosphor-dim);border:0;
+  padding:.4rem .6rem;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--phosphor-dim);color:var(--scope)}
+.clock{
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--phosphor);
+  font-variant-numeric:tabular-nums;margin-left:auto;
+}
+.scope-canvas-wrap{position:relative}
+canvas{display:block;width:100%;height:auto}
+#tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:rgba(4,16,10,.94);border:1px solid var(--phosphor-dim);
+  border-radius:2px;padding:.5rem .6rem;
+  font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1.5;
+  color:var(--phosphor);white-space:nowrap;z-index:3;
+}
+#tip .cs{font-family:Archivo,sans-serif;font-weight:800;font-size:.85rem;
+  letter-spacing:.02em;display:block;margin-bottom:.15rem}
+.scrub{
+  width:100%;appearance:none;height:26px;background:transparent;cursor:pointer;
+  margin:0;
+}
+.scrub::-webkit-slider-runnable-track{height:2px;background:var(--scope-rule)}
+.scrub::-moz-range-track{height:2px;background:var(--scope-rule)}
+.scrub::-webkit-slider-thumb{
+  appearance:none;width:12px;height:12px;border-radius:50%;
+  background:var(--phosphor);margin-top:-5px;
+}
+.scrub::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;
+  background:var(--phosphor)}
+.scope-foot{
+  display:flex;gap:1.6rem;flex-wrap:wrap;padding:.7rem .9rem;
+  border-top:1px solid var(--scope-rule);
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--phosphor-dim);
+}
+.scope-foot b{color:var(--phosphor);font-weight:500}
+.caption{font-size:.88rem;color:var(--ink-2);margin-top:.8rem;max-width:44rem}
+
+/* ── verification / status ──────────────────────────────── */
+table{border-collapse:collapse;width:100%;font-size:.86rem;
+  font-family:"IBM Plex Mono",monospace}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;
+  background:var(--plate);margin:1.2rem 0}
+th,td{padding:.5rem .8rem;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:Archivo,sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);
+}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;border-top:1px solid var(--rule);border-bottom:0;
+  background:var(--paper-2)}
+.ok{color:var(--magenta)}
+
+.bug{
+  border-left:3px solid var(--amber);padding:.15rem 0 .15rem 1.1rem;
+  margin:1.5rem 0;max-width:var(--measure);
+}
+.bug .t{font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;
+  letter-spacing:-.005em;margin-bottom:.25rem}
+.bug p{font-size:.95rem;margin-bottom:.6rem}
+.bug p:last-child{margin-bottom:0}
+
+.status{list-style:none;padding:0;margin:1.2rem 0 0;max-width:38rem}
+.status li{
+  display:flex;gap:.9rem;align-items:baseline;
+  padding:.6rem 0;border-bottom:1px solid var(--rule-2);
+}
+.status li:last-child{border-bottom:0}
+.status .mark{
+  font-family:Archivo,sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid currentColor;border-radius:2px;padding:.15rem .42rem;
+  white-space:nowrap;min-width:5.4rem;text-align:center;
+}
+.status .done{color:var(--magenta)}
+.status .now{color:var(--amber)}
+.status .later{color:var(--ink-3)}
+.status .what{font-size:.98rem}
+.status .what span{display:block;color:var(--ink-3);font-size:.85rem;line-height:1.45}
+
+footer{
+  border-top:1px solid var(--rule);margin-top:4rem;padding-top:1.4rem;
+  font-size:.82rem;color:var(--ink-3);max-width:44rem;
+}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .grids{grid-template-columns:1fr}
+  .readout div{border-right:0;border-bottom:1px solid var(--rule-2)}
+  .clock{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="stamp"><span class="dot"></span> air_traffic_radar &nbsp;·&nbsp; phase one complete</div>
+  <h1>What the planes said</h1>
+  <p class="lede">Five minutes of raw 1090&nbsp;MHz radio, recorded over western Europe on 21 April 2015. No decoder, no library, just the bytes off the air. Here is everything that was pulled out of it.</p>
+
+  <div class="transform">
+    <div class="transform-row">
+      <div class="transform-label">What arrives</div>
+      <div class="raw" id="heroRaw">8D4008F9205894B2DD882005ADF4</div>
+    </div>
+    <div class="transform-row">
+      <div class="transform-label">What it means</div>
+      <div class="answer" id="heroAnswer"></div>
+    </div>
+  </div>
+
+  <div class="figures" id="figures"></div>
+</header>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">The idea</span>
+    <h2>Every plane shouts its name, about once a second</h2>
+  </div>
+
+  <p>Aircraft broadcast where they are, how high, how fast, and which flight they are, on an open radio frequency. Nothing is encrypted. Anyone with an aerial can hear it, which is how flight tracking websites work.</p>
+
+  <p>The catch is that it does not arrive in words. Each broadcast is fourteen bytes, packed as tightly as the designers could manage, and on its own it means nothing at all. There is a published rulebook explaining what each bit stands for. <b>The project is writing the program that does the translating.</b></p>
+
+  <p>Three things make that harder than looking up a table.</p>
+
+  <h3>Some of it arrives broken</h3>
+  <p>Radio is messy. Every message carries a little proof number worked out from its own contents, so you work out that number yourself and compare. No match means it got mangled on the way, and you bin it. In this particular recording that happens a <em>lot</em>, which turns out to be the interesting part.</p>
+
+  <h3>The location is deliberately sent in two halves</h3>
+  <p>There is not enough room in one message for a full position, so a plane sends half one way and half the other, alternating. Neither half is any use alone. This is the fiddly bit, and it is where most people's versions go quietly wrong. There is a whole plate on it below.</p>
+
+  <h3>It all happens at once</h3>
+  <p>Hundreds of aircraft, all talking, constantly. The program has to keep up and hold an accurate running picture of every one, adding arrivals and forgetting anything that has flown out of range.</p>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">Plate 1 · anatomy</span>
+    <h2>One message, taken apart</h2>
+  </div>
+
+  <p>These are four real messages, all sent by the same aircraft within two seconds of each other on that afternoon. Click any block of bits to see what it is.</p>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="panel">
+    <div class="panel-strip">
+      <div class="transform-label">All 112 bits, as they arrived</div>
+      <div class="bitstrip" id="bitstrip"></div>
+    </div>
+    <div class="explain" id="explain"></div>
+    <div id="extra"></div>
+    <div class="readout" id="readout"></div>
+  </div>
+
+  <p class="caption">The last block is the proof number. Run the same arithmetic over the other 88 bits and if you do not get that exact value back, something got flipped in flight. In this recording only 38 in every 100 messages survive that check, and the reference decoder agrees with ours on every single one, so it is the recording that is noisy, not the maths.</p>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">Plate 2 · the hard part</span>
+    <h2>Why a position takes two messages</h2>
+  </div>
+
+  <p>Writing down a latitude precisely enough for air traffic control takes about 25 bits. Longitude the same. That is 50 bits for the pair, and the message has 34 bits of room. It does not fit, and it is not close.</p>
+
+  <p>So the plane does not send where it is on Earth. It sends <b>where it is inside a tile</b>, and leaves you to work out which tile.</p>
+
+  <p>Slice the planet into horizontal bands. The plane says "I am 0.497 of the way up my band". Fine, but there are sixty bands, so which one? Here is the trick: the plane alternates between two slightly different slicings, one with <b>60 bands</b> and one with <b>59</b>. The same spot on the ground sits at a different height in each. Catch one message of each kind, and only one band in the world makes both fractions true at once.</p>
+
+  <div class="cpr-fig">
+    <div class="cpr-inputs">
+      <div><div class="k">Even message says</div><div class="v mono" id="fracEven"></div></div>
+      <div><div class="k">Odd message says</div><div class="v mono" id="fracOdd"></div></div>
+    </div>
+    <div class="drift-wrap">
+      <div class="transform-label">How far apart the two answers are, band by band</div>
+      <div id="drift"></div>
+    </div>
+    <div class="cpr-answer">
+      <div class="transform-label">Band 8, in both grids at once</div>
+      <div class="answer" id="cprAnswer"></div>
+    </div>
+  </div>
+
+  <p class="caption">The two slicings drift apart by about a tenth of a degree per band, so their answers only coincide in one place. That crossing is the band, and the fraction inside it gives the rest. Three lines of arithmetic, and it is where most implementations of this go quietly wrong.</p>
+
+  <p>Once you have found a plane this way you no longer need pairs. You already know roughly where it is, so a single message is enough: take the fraction and pick the nearest matching tile. That is why the numbers below are lopsided.</p>
+
+  <div class="readout" style="border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow)">
+    <div><div class="k">Found by pairing</div><div class="v" id="figGlobal">—</div></div>
+    <div><div class="k">Then tracked one at a time</div><div class="v" id="figLocal">—</div></div>
+    <div><div class="k">Positions thrown out</div><div class="v" id="figThrown">—</div></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">Plate 3 · the payoff</span>
+    <h2>The whole sky, replayed</h2>
+  </div>
+
+  <p>Every aircraft below came out of the decoder. Nothing here was downloaded from a flight tracking site. Press play and it runs at the speed it actually happened, five minutes of European airspace on a Tuesday afternoon in 2015. Hover a blip for its details.</p>
+
+  <div class="scope-shell">
+    <div class="scope-bar">
+      <button class="ctl" id="play">Play</button>
+      <div class="seg" role="group" aria-label="Replay speed">
+        <button data-rate="1" aria-pressed="true">1&times;</button>
+        <button data-rate="4" aria-pressed="false">4&times;</button>
+        <button data-rate="16" aria-pressed="false">16&times;</button>
+      </div>
+      <div class="clock mono" id="clock">T + 00:00 &nbsp;/&nbsp; 05:01</div>
+    </div>
+    <div class="scope-canvas-wrap">
+      <canvas id="scope" width="1600" height="1120" aria-label="Radar scope replaying decoded aircraft positions"></canvas>
+      <div id="tip"></div>
+    </div>
+    <input class="scrub" id="scrub" type="range" min="0" max="301" step="0.5" value="0" aria-label="Scrub through the replay">
+    <div class="scope-foot">
+      <span>AIRBORNE <b id="statAir">0</b></span>
+      <span>NAMED <b id="statNamed">0</b></span>
+      <span>HIGHEST <b id="statHigh">—</b></span>
+      <span>FASTEST <b id="statFast">—</b></span>
+    </div>
+  </div>
+  <p class="caption">Brightness tracks altitude, the way a real scope shades returns: dim near the ground, bright at cruise. The tail on each blip is where it has been over the last minute. Range rings are 100 nautical miles apart.</p>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">Plate 4 · proof</span>
+    <h2>How we know any of it is right</h2>
+  </div>
+
+  <p>Producing plausible-looking numbers is easy. The hard part is showing they are correct, and that is most of what separates this from the many half-finished versions of it on the internet.</p>
+
+  <p>So the same messages were run through <b>pyModeS</b>, a mature decoder other people rely on, and every answer compared field by field.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Field</th><th>Compared</th><th>Agreed</th><th>Tolerance</th></tr></thead>
+      <tbody id="verifyRows"></tbody>
+      <tfoot><tr><td>Everything</td><td>670,269</td><td class="ok">100.0000%</td><td></td></tr></tfoot>
+    </table>
+  </div>
+
+  <p>There is a second, independent check that costs nothing. Point the scope at Heathrow and the nearest aircraft come out as British Airways and Virgin callsigns at three to nine thousand feet doing 165 to 280 knots. That is exactly what approach traffic looks like, and none of it was fitted to anything.</p>
+
+  <h3>Two things that were genuinely broken</h3>
+
+  <div class="bug">
+    <div class="t">A rounding error worth 570 kilometres</div>
+    <p>At one specific longitude the tile width divides exactly, so the plane sits precisely on a tile boundary. Asked twice in two different ways, the computer gave two different answers about which tile that is, off by one. The fix was to stop asking twice.</p>
+    <p>It only exists at a handful of exact longitudes and produces a perfectly valid-looking position in the wrong place. No hand-written test would have found it. A sweep across every latitude found it on the first run.</p>
+  </div>
+
+  <div class="bug">
+    <div class="t">The recording is not one radio</div>
+    <p>44% of the file turned out to be the same message reported a second time by a different ground station. Each station stamps arrival on its own clock, and those clocks disagree by a few hundred milliseconds, so anything dividing distance by time got nonsense out.</p>
+    <p>It was throwing away 119 perfectly good positions across 47 aircraft. Printing one plane's whole track settled it: a dead straight line at 440 knots with a few "impossible" steps in the middle of it. Duplicates are now filtered, and the sanity check allows for the clock slop.</p>
+  </div>
+
+  <p>That second one is the most useful thing in the project, because it is not really an aviation problem. Duplicate copies of the same message arriving by independent routes with unsynchronised clocks is exactly what a financial exchange's market data looks like, and sorting it out is a real job with a real name.</p>
+</section>
+
+<!-- ─────────────────────────────────────────────────────── -->
+<section class="plate">
+  <div class="plate-head">
+    <span class="plate-tag">Plate 5 · position</span>
+    <h2>Where this actually is</h2>
+  </div>
+
+  <ul class="status">
+    <li><span class="mark done">Done</span><span class="what">Reading messages and checking them for damage<span>Bit-level parsing, the proof number, sorting messages by kind</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">Flight numbers, altitude, speed and heading<span>Including two obsolete altitude formats that still turn up in the wild</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">Position, both ways<span>Pairing to find a plane, single messages to follow it</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">The live picture of the sky<span>One record per aircraft, forgotten after 60 seconds of silence</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">Aircraft artwork for the eventual screen<span>19 liveries across Air Canada, United and WestJet</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">A web page that draws all this in a browser<span>The data it needs was already finished and proven</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">Repairing the broken messages<span>175,016 of them. Work out which single bit flipped, flip it back</span></span></li>
+    <li><span class="mark done">Done</span><span class="what">Rewriting the fast path in C++<span>Both versions agree on all 304,131 messages, byte for byte</span></span></li>
+    <li><span class="mark now">Next</span><span class="what">The physical thing<span>An aerial, a Raspberry Pi, and a round screen in a box</span></span></li>
+  </ul>
+</section>
+
+<footer>
+  Decoded from the OpenSky Network raw sample, 21 April 2015, non-commercial use.
+  Every figure on this page came out of the decoder in this repository, not from
+  a flight tracking service. <span id="footTests">—</span> automated tests,
+  <span id="footCmp">—</span> field comparisons against an independent
+  implementation.
+</footer>
+
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+
+/* ═══ hero ═══════════════════════════════════════════════ */
+const A = DATA.lesson.aircraft;
+document.getElementById('heroRaw').textContent = DATA.lesson.messages[0].hex;
+document.getElementById('heroAnswer').innerHTML =
+  `<em>${A.callsign}</em> &nbsp;·&nbsp; ${A.airline} &nbsp;·&nbsp; over Southampton at ` +
+  `${A.lat.toFixed(3)}&deg;N ${Math.abs(A.lon).toFixed(3)}&deg;W`;
+
+const S = DATA.stats;
+const figs = [
+  [S.lines.toLocaleString(), 'messages recorded'],
+  [S.decoded.toLocaleString(), 'after removing copies'],
+  [S.aircraft_seen.toLocaleString(), 'aircraft identified'],
+  [(S.fixes_global + S.fixes_local).toLocaleString(), 'positions worked out'],
+  [S.seconds + 's', 'to decode the lot'],
+];
+document.getElementById('figures').innerHTML = figs
+  .map(([n, l]) => `<div class="fig"><span class="n">${n}</span><span class="l">${l}</span></div>`)
+  .join('');
+
+/* Every other count that used to be typed into the page by hand, filled from
+   the same data so none of them can drift from what the decoder now does. */
+document.getElementById('figGlobal').textContent = S.fixes_global.toLocaleString();
+document.getElementById('figLocal').textContent = S.fixes_local.toLocaleString();
+document.getElementById('figThrown').textContent = S.thrown_out.toLocaleString();
+if (S.tests != null) document.getElementById('footTests').textContent = S.tests.toLocaleString();
+document.getElementById('footCmp').textContent = S.comparisons.toLocaleString();
+
+/* ═══ plate 1 · message anatomy ═══════════════════════════ */
+const MSGS = DATA.lesson.messages;
+const TAB_NAMES = {
+  ident: 'Flight number',
+  even:  'Position · even half',
+  odd:   'Position · odd half',
+  vel:   'Speed &amp; heading',
+};
+let activeMsg = 0, activeField = 2;
+
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = MSGS.map((m, i) =>
+  `<button class="tab" role="tab" data-i="${i}" aria-selected="${i === 0}">${TAB_NAMES[m.key]}</button>`
+).join('');
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  activeMsg = +b.dataset.i;
+  activeField = 2;
+  drawMessage();
+});
+
+function drawMessage() {
+  const m = MSGS[activeMsg];
+
+  [...tabsEl.children].forEach((b, i) =>
+    b.setAttribute('aria-selected', String(i === activeMsg)));
+
+  document.getElementById('bitstrip').innerHTML = m.fields.map((f, i) => `
+    <button class="seg-field ${f.name === 'ME' ? 'f-me' : ''}" data-f="${i}"
+            aria-pressed="${i === activeField}">
+      <span class="seg-bits">${m.bits.slice(f.start, f.start + f.len)}</span>
+      <span class="seg-name">${f.name} &nbsp;${f.len}b</span>
+    </button>`).join('');
+
+  const f = m.fields[activeField];
+  document.getElementById('explain').innerHTML =
+    `<b>${f.name} &mdash; ${f.label}</b><p>Reads <span class="mono">${f.value}</span>. ` +
+    `${f.meaning.charAt(0).toUpperCase() + f.meaning.slice(1)}.</p>`;
+
+  let extra = '';
+  if (m.chars) {
+    extra = `<div class="alphabet">` + m.chars.map(c => `
+      <div class="glyph">
+        <div class="c ${c.char === ' ' ? 'blank' : ''}">${c.char === ' ' ? '&middot;' : c.char}</div>
+        <div class="b">${c.code.toString(2).padStart(6, '0')}</div>
+      </div>`).join('') +
+      `</div><div class="explain" style="background:transparent"><b>Six bits per letter</b>
+       <p>Normal text needs eight bits a character and there is no room, so aircraft use a
+       cut-down 37-letter alphabet instead. Six bits gives 64 slots, which covers A&ndash;Z,
+       0&ndash;9 and a space with room to spare. Eight characters fit in 48 bits.</p></div>`;
+  }
+  document.getElementById('extra').innerHTML = extra;
+
+  document.getElementById('readout').innerHTML = m.result.map(r =>
+    `<div><div class="k">${r.k}</div><div class="v">${
+      r.v === 'no category given' ? 'not stated' : r.v}</div></div>`).join('');
+}
+document.getElementById('bitstrip').addEventListener('click', e => {
+  const b = e.target.closest('.seg-field');
+  if (!b) return;
+  activeField = +b.dataset.f;
+  drawMessage();
+});
+drawMessage();
+
+/* ═══ plate 2 · the vernier ═══════════════════════════════ */
+(function () {
+  const C = DATA.cpr;
+  const D_EVEN = 6.0, D_ODD = 360 / 59;
+  const fe = C.even.lat / 131072, fo = C.odd.lat / 131072;
+
+  document.getElementById('fracEven').innerHTML =
+    `${C.even.lat} of 131072 &rarr; <b>${fe.toFixed(4)}</b> up a band of 6.0000&deg;`;
+  document.getElementById('fracOdd').innerHTML =
+    `${C.odd.lat} of 131072 &rarr; <b>${fo.toFixed(4)}</b> up a band of ${D_ODD.toFixed(4)}&deg;`;
+
+  // Each grid proposes a latitude for every band index. The gap between the
+  // two proposals shrinks to zero in exactly one place, and that is the band.
+  const BANDS = 15;
+  const gap = j => D_EVEN * (j + fe) - D_ODD * (j + fo);
+  const cross = -(D_EVEN * fe - D_ODD * fo) / (D_EVEN - D_ODD);
+
+  const W = 900, H = 210, ML = 46, MR = 18, MT = 14, MB = 34;
+  const yMax = 1.0, yMin = gap(BANDS);
+  const px = j => ML + (j / BANDS) * (W - ML - MR);
+  const py = g => MT + (yMax - g) / (yMax - yMin) * (H - MT - MB);
+
+  let path = '';
+  for (let j = 0; j <= BANDS; j++) path += (j ? 'L' : 'M') + px(j) + ' ' + py(gap(j));
+
+  let ticks = '';
+  for (let j = 0; j <= BANDS; j += 2) {
+    ticks += `<line x1="${px(j)}" y1="${H - MB}" x2="${px(j)}" y2="${H - MB + 5}"
+                stroke="var(--rule)" stroke-width="1.5"/>
+              <text x="${px(j)}" y="${H - MB + 20}" text-anchor="middle"
+                font-family="IBM Plex Mono, monospace" font-size="12"
+                fill="var(--ink-3)">${j}</text>`;
+  }
+
+  let dots = '';
+  for (let j = 0; j <= BANDS; j++) {
+    const hit = j === Math.round(cross);
+    dots += `<circle cx="${px(j)}" cy="${py(gap(j))}" r="${hit ? 5 : 2.6}"
+               fill="${hit ? 'var(--magenta)' : 'var(--ink-3)'}"/>`;
+  }
+
+  document.getElementById('drift').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" role="img"
+         aria-label="The gap between the two grids' proposed latitudes falls to zero at band 8.">
+      <line x1="${ML}" y1="${py(0)}" x2="${W - MR}" y2="${py(0)}"
+            stroke="var(--rule)" stroke-width="1.5"/>
+      <text x="${ML - 8}" y="${py(0) + 4}" text-anchor="end"
+            font-family="IBM Plex Mono, monospace" font-size="12"
+            fill="var(--ink-3)">0&deg;</text>
+      <text x="${ML - 8}" y="${py(yMin) + 4}" text-anchor="end"
+            font-family="IBM Plex Mono, monospace" font-size="12"
+            fill="var(--ink-3)">${yMin.toFixed(1)}&deg;</text>
+      ${ticks}
+      <path d="${path}" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+      ${dots}
+      <line x1="${px(cross)}" y1="${MT}" x2="${px(cross)}" y2="${H - MB}"
+            stroke="var(--magenta)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="${px(cross) + 10}" y="${MT + 16}"
+            font-family="Archivo, sans-serif" font-size="14" font-weight="700"
+            fill="var(--magenta)">they agree here</text>
+    </svg>`;
+
+  document.getElementById('cprAnswer').innerHTML =
+    `<em>${C.lat.toFixed(5)}&deg;N</em> &nbsp; <em>${Math.abs(C.lon).toFixed(5)}&deg;W</em>` +
+    `<span style="color:var(--ink-3);font-weight:600;font-size:.8rem">` +
+    ` &nbsp;6.0000 &times; (8 + ${fe.toFixed(4)}) &nbsp;·&nbsp; good to about five metres</span>`;
+})();
+
+/* ═══ plate 3 · the scope ═════════════════════════════════ */
+(function () {
+  const cv = document.getElementById('scope');
+  const ctx = cv.getContext('2d');
+  const tip = document.getElementById('tip');
+  const tracks = Object.entries(DATA.tracks).map(([icao, t]) => ({ icao, ...t }));
+  const DUR = DATA.duration;
+
+  // Projection: equirectangular about the middle of the traffic.
+  let latMin = 90, latMax = -90, lonMin = 180, lonMax = -180;
+  for (const t of tracks) for (const p of t.pts) {
+    if (p[1] < latMin) latMin = p[1];
+    if (p[1] > latMax) latMax = p[1];
+    if (p[2] < lonMin) lonMin = p[2];
+    if (p[2] > lonMax) lonMax = p[2];
+  }
+  const cLat = (latMin + latMax) / 2, cLon = (lonMin + lonMax) / 2;
+  const kx = Math.cos(cLat * Math.PI / 180);
+  const NM = 60; // nautical miles per degree of latitude
+  const spanNM = Math.max((latMax - latMin) * NM, (lonMax - lonMin) * NM * kx) / 2 * 1.06;
+
+  let W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 34;
+
+  const proj = (lat, lon) => [
+    cx + ((lon - cLon) * NM * kx) / spanNM * R,
+    cy - ((lat - cLat) * NM) / spanNM * R,
+  ];
+
+  // Per-aircraft cursor, so scanning forward is cheap.
+  function sample(t, time) {
+    const p = t.pts;
+    if (time < p[0][0] - 12 || time > p[p.length - 1][0] + 12) return null;
+    let i = 0;
+    while (i < p.length - 1 && p[i + 1][0] <= time) i++;
+    const a = p[i], b = p[Math.min(i + 1, p.length - 1)];
+    if (time < a[0] - 12) return null;
+    const span = b[0] - a[0];
+    const f = span > 0 ? Math.max(0, Math.min(1, (time - a[0]) / span)) : 0;
+    return {
+      lat: a[1] + (b[1] - a[1]) * f,
+      lon: a[2] + (b[2] - a[2]) * f,
+      alt: a[3], gs: a[4], trk: a[5], live: time >= a[0] - 2 && time <= p[p.length - 1][0] + 8,
+    };
+  }
+
+  let time = 0, playing = false, rate = 1, last = 0;
+  const live = [];   // rebuilt each frame: {x,y,icao,cs,op,alt,gs}
+
+  function ring(nm) {
+    const r = nm / spanNM * R;
+    if (r > R + 4) return;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.save();
+    ctx.fillStyle = '#1E7A4B';
+    ctx.font = '500 17px "IBM Plex Mono", monospace';
+    ctx.fillText(nm + ' NM', cx + 7, cy - r + 20);
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#04100A';
+    ctx.fillRect(0, 0, W, H);
+
+    // graticule
+    ctx.strokeStyle = '#0E2E1E';
+    ctx.lineWidth = 1.5;
+    for (let lat = Math.ceil(latMin); lat <= latMax; lat++) {
+      const [, y] = proj(lat, cLon);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    for (let lon = Math.ceil(lonMin); lon <= lonMax; lon += 2) {
+      const [x] = proj(cLat, lon);
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+
+    // range rings + crosshair
+    ctx.strokeStyle = '#123A25';
+    ctx.lineWidth = 2;
+    [100, 200, 300, 400].forEach(ring);
+    ctx.beginPath();
+    ctx.moveTo(cx - 14, cy); ctx.lineTo(cx + 14, cy);
+    ctx.moveTo(cx, cy - 14); ctx.lineTo(cx, cy + 14);
+    ctx.strokeStyle = '#1E7A4B'; ctx.stroke();
+
+    live.length = 0;
+
+    for (const t of tracks) {
+      const s = sample(t, time);
+      if (!s || !s.live) continue;
+
+      // brightness by altitude, the way a real scope shades returns
+      const a = Math.max(.30, Math.min(1, s.alt / 38000));
+      const [x, y] = proj(s.lat, s.lon);
+      if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+
+      // trail: the last minute of where it has been
+      ctx.beginPath();
+      let started = false;
+      for (const p of t.pts) {
+        if (p[0] > time) break;
+        if (p[0] < time - 60) continue;
+        const [px, py] = proj(p[1], p[2]);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      if (started) {
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = `rgba(70,224,138,${.42 * a})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      // the return itself, pointed along its track
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(70,224,138,${a})`;
+      if (s.trk >= 0) {
+        ctx.rotate(s.trk * Math.PI / 180);
+        ctx.beginPath();
+        ctx.moveTo(0, -6.5); ctx.lineTo(4.2, 5); ctx.lineTo(0, 2.6); ctx.lineTo(-4.2, 5);
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      live.push({ x, y, icao: t.icao, cs: t.cs, op: t.op, alt: s.alt, gs: s.gs, trk: s.trk });
+    }
+
+    // readouts
+    document.getElementById('statAir').textContent = live.length;
+    document.getElementById('statNamed').textContent = live.filter(a => a.cs).length;
+    const hi = live.reduce((m, a) => a.alt > (m ? m.alt : 0) ? a : m, null);
+    const fa = live.reduce((m, a) => a.gs > (m ? m.gs : 0) ? a : m, null);
+    document.getElementById('statHigh').textContent =
+      hi ? `${(hi.cs || hi.icao)} ${hi.alt.toLocaleString()} FT` : '—';
+    document.getElementById('statFast').textContent =
+      fa ? `${(fa.cs || fa.icao)} ${fa.gs} KT` : '—';
+
+    const mm = String(Math.floor(time / 60)).padStart(2, '0');
+    const ss = String(Math.floor(time % 60)).padStart(2, '0');
+    document.getElementById('clock').innerHTML =
+      `T + ${mm}:${ss} &nbsp;/&nbsp; 05:01`;
+  }
+
+  function loop(ts) {
+    if (playing) {
+      if (!last) last = ts;
+      time += (ts - last) / 1000 * rate;
+      last = ts;
+      if (time >= DUR) { time = DUR; setPlaying(false); }
+      document.getElementById('scrub').value = time;
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function setPlaying(p) {
+    playing = p; last = 0;
+    document.getElementById('play').textContent =
+      p ? 'Pause' : (time >= DUR ? 'Replay' : 'Play');
+  }
+
+  document.getElementById('play').addEventListener('click', () => {
+    if (time >= DUR) { time = 0; document.getElementById('scrub').value = 0; }
+    setPlaying(!playing);
+  });
+  document.querySelectorAll('.seg button').forEach(b => {
+    b.addEventListener('click', () => {
+      rate = +b.dataset.rate;
+      document.querySelectorAll('.seg button').forEach(o =>
+        o.setAttribute('aria-pressed', String(o === b)));
+    });
+  });
+  document.getElementById('scrub').addEventListener('input', e => {
+    time = +e.target.value; last = 0; draw();
+  });
+
+  cv.addEventListener('mousemove', e => {
+    const r = cv.getBoundingClientRect();
+    const mx = (e.clientX - r.left) * (W / r.width);
+    const my = (e.clientY - r.top) * (H / r.height);
+    let best = null, bd = 30 * 30;
+    for (const a of live) {
+      const d = (a.x - mx) ** 2 + (a.y - my) ** 2;
+      if (d < bd) { bd = d; best = a; }
+    }
+    if (!best) { tip.style.opacity = 0; return; }
+    tip.innerHTML =
+      `<span class="cs">${best.cs || best.icao}</span>` +
+      (best.op ? best.op + '<br>' : '') +
+      `${best.alt.toLocaleString()} ft &nbsp; ${best.gs} kt` +
+      (best.trk >= 0 ? ` &nbsp; ${String(best.trk).padStart(3, '0')}&deg;` : '') +
+      `<br>ICAO ${best.icao}`;
+    tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 190) + 'px';
+    tip.style.top = Math.max(e.clientY - r.top - 10, 4) + 'px';
+  });
+  cv.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+
+  document.getElementById('scrub').max = DUR;
+  draw();
+  requestAnimationFrame(loop);
+})();
+
+/* ═══ plate 4 · verification table ════════════════════════ */
+document.getElementById('verifyRows').innerHTML = [
+  ['Damaged or not', '220,804', 'exact'],
+  ['Flight number', '4,580', 'exact'],
+  ['Altitude', '43,691', 'exact'],
+  ['Ground speed', '34,735', '± 1 kt'],
+  ['Track', '34,735', '± 0.01°'],
+  ['Climb rate', '34,733', 'exact'],
+  ['Position, paired', '41,314', '± 1 m'],
+  ['Position, single', '42,941', '± 1 m'],
+  ['Tile-count function', '178,001', 'exact'],
+].map(([f, n, tol]) =>
+  `<tr><td>${f}</td><td>${n}</td><td class="ok">100.0000%</td><td>${tol}</td></tr>`
+).join('');
+</script>

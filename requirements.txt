@@ -1,0 +1,11 @@
+# The decoder itself is standard library only.
+
+# Browser radar
+Flask>=3.0
+
+# Tests
+pytest>=8.0
+
+# Tools: reading the OpenSky sample, and cross-checking against a reference decoder
+fastavro>=1.9
+pyModeS>=2.13

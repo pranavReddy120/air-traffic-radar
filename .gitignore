@@ -1,0 +1,34 @@
+# generated data, recordings, registry database
+data/
+*.avro
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# C++
+cpp/build/
+*.o
+
+# aircraft artwork stays local (not ours to redistribute)
+air_traffic_radar/art/aircraft/
+air_traffic_radar/art/source/
+/aircraft/
+
+# generated pages
+docs/demo.html
+
+# KiCad local state and backups
+*.kicad_prl
+*-backups/
+fp-info-cache
+
+# deploy secret
+deploy/hotspot.secret
+
+.DS_Store
+.vscode/
+.idea/

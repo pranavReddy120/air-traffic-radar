@@ -1,0 +1,335 @@
+{
+  "aircraft": {
+    "icao": "4008F9",
+    "callsign": "VIR27X",
+    "airline": "Virgin Atlantic",
+    "lat": 50.98187,
+    "lon": -1.41672
+  },
+  "messages": [
+    {
+      "key": "ident",
+      "hex": "8D4008F9205894B2DD882005ADF4",
+      "bits": "1000110101000000000010001111100100100000010110001001010010110010110111011000100000100000000001011010110111110100",
+      "df": 17,
+      "icao": "4008F9",
+      "tc": 4,
+      "crc_ok": true,
+      "fields": [
+        {
+          "name": "DF",
+          "label": "what kind of message",
+          "start": 0,
+          "len": 5,
+          "value": "17",
+          "meaning": "17 = a plane announcing itself"
+        },
+        {
+          "name": "CA",
+          "label": "transponder capability",
+          "start": 5,
+          "len": 3,
+          "value": "5",
+          "meaning": "housekeeping, ignored"
+        },
+        {
+          "name": "ICAO",
+          "label": "which plane",
+          "start": 8,
+          "len": 24,
+          "value": "4008F9",
+          "meaning": "permanent factory serial number"
+        },
+        {
+          "name": "ME",
+          "label": "what it is saying",
+          "start": 32,
+          "len": 56,
+          "value": "TC 4",
+          "meaning": "the payload, decoded below"
+        },
+        {
+          "name": "PI",
+          "label": "proof it arrived intact",
+          "start": 88,
+          "len": 24,
+          "value": "pass",
+          "meaning": "a checksum of the message itself"
+        }
+      ],
+      "kind": "Flight number",
+      "chars": [
+        {
+          "code": 22,
+          "char": "V",
+          "start": 40
+        },
+        {
+          "code": 9,
+          "char": "I",
+          "start": 46
+        },
+        {
+          "code": 18,
+          "char": "R",
+          "start": 52
+        },
+        {
+          "code": 50,
+          "char": "2",
+          "start": 58
+        },
+        {
+          "code": 55,
+          "char": "7",
+          "start": 64
+        },
+        {
+          "code": 24,
+          "char": "X",
+          "start": 70
+        },
+        {
+          "code": 32,
+          "char": " ",
+          "start": 76
+        },
+        {
+          "code": 32,
+          "char": " ",
+          "start": 82
+        }
+      ],
+      "result": [
+        {
+          "k": "Callsign",
+          "v": "VIR27X"
+        },
+        {
+          "k": "Airline",
+          "v": "Virgin Atlantic"
+        },
+        {
+          "k": "Size class",
+          "v": "no category given"
+        }
+      ]
+    },
+    {
+      "key": "even",
+      "hex": "8D4008F95855A1FCE9B573F44570",
+      "bits": "1000110101000000000010001111100101011000010101011010000111111100111010011011010101110011111101000100010101110000",
+      "df": 17,
+      "icao": "4008F9",
+      "tc": 11,
+      "crc_ok": true,
+      "fields": [
+        {
+          "name": "DF",
+          "label": "what kind of message",
+          "start": 0,
+          "len": 5,
+          "value": "17",
+          "meaning": "17 = a plane announcing itself"
+        },
+        {
+          "name": "CA",
+          "label": "transponder capability",
+          "start": 5,
+          "len": 3,
+          "value": "5",
+          "meaning": "housekeeping, ignored"
+        },
+        {
+          "name": "ICAO",
+          "label": "which plane",
+          "start": 8,
+          "len": 24,
+          "value": "4008F9",
+          "meaning": "permanent factory serial number"
+        },
+        {
+          "name": "ME",
+          "label": "what it is saying",
+          "start": 32,
+          "len": 56,
+          "value": "TC 11",
+          "meaning": "the payload, decoded below"
+        },
+        {
+          "name": "PI",
+          "label": "proof it arrived intact",
+          "start": 88,
+          "len": 24,
+          "value": "pass",
+          "meaning": "a checksum of the message itself"
+        }
+      ],
+      "kind": "Position, even half",
+      "cpr": {
+        "lat": 65140,
+        "lon": 111987,
+        "odd": false
+      },
+      "result": [
+        {
+          "k": "Altitude",
+          "v": "16,050 ft"
+        },
+        {
+          "k": "Latitude fraction",
+          "v": "65140 of 131072"
+        },
+        {
+          "k": "Longitude fraction",
+          "v": "111987 of 131072"
+        },
+        {
+          "k": "Actual position",
+          "v": "needs the other half"
+        }
+      ]
+    },
+    {
+      "key": "odd",
+      "hex": "8D4008F95855856C09B7A0E56D78",
+      "bits": "1000110101000000000010001111100101011000010101011000010101101100000010011011011110100000111001010110110101111000",
+      "df": 17,
+      "icao": "4008F9",
+      "tc": 11,
+      "crc_ok": true,
+      "fields": [
+        {
+          "name": "DF",
+          "label": "what kind of message",
+          "start": 0,
+          "len": 5,
+          "value": "17",
+          "meaning": "17 = a plane announcing itself"
+        },
+        {
+          "name": "CA",
+          "label": "transponder capability",
+          "start": 5,
+          "len": 3,
+          "value": "5",
+          "meaning": "housekeeping, ignored"
+        },
+        {
+          "name": "ICAO",
+          "label": "which plane",
+          "start": 8,
+          "len": 24,
+          "value": "4008F9",
+          "meaning": "permanent factory serial number"
+        },
+        {
+          "name": "ME",
+          "label": "what it is saying",
+          "start": 32,
+          "len": 56,
+          "value": "TC 11",
+          "meaning": "the payload, decoded below"
+        },
+        {
+          "name": "PI",
+          "label": "proof it arrived intact",
+          "start": 88,
+          "len": 24,
+          "value": "pass",
+          "meaning": "a checksum of the message itself"
+        }
+      ],
+      "kind": "Position, odd half",
+      "cpr": {
+        "lat": 46596,
+        "lon": 112544,
+        "odd": true
+      },
+      "result": [
+        {
+          "k": "Altitude",
+          "v": "16,000 ft"
+        },
+        {
+          "k": "Latitude fraction",
+          "v": "46596 of 131072"
+        },
+        {
+          "k": "Longitude fraction",
+          "v": "112544 of 131072"
+        },
+        {
+          "k": "Actual position",
+          "v": "needs the other half"
+        }
+      ]
+    },
+    {
+      "key": "vel",
+      "hex": "8D4008F999059A90C09719D7B430",
+      "bits": "1000110101000000000010001111100110011001000001011001101010010000110000001001011100011001110101111011010000110000",
+      "df": 17,
+      "icao": "4008F9",
+      "tc": 19,
+      "crc_ok": true,
+      "fields": [
+        {
+          "name": "DF",
+          "label": "what kind of message",
+          "start": 0,
+          "len": 5,
+          "value": "17",
+          "meaning": "17 = a plane announcing itself"
+        },
+        {
+          "name": "CA",
+          "label": "transponder capability",
+          "start": 5,
+          "len": 3,
+          "value": "5",
+          "meaning": "housekeeping, ignored"
+        },
+        {
+          "name": "ICAO",
+          "label": "which plane",
+          "start": 8,
+          "len": 24,
+          "value": "4008F9",
+          "meaning": "permanent factory serial number"
+        },
+        {
+          "name": "ME",
+          "label": "what it is saying",
+          "start": 32,
+          "len": 56,
+          "value": "TC 19",
+          "meaning": "the payload, decoded below"
+        },
+        {
+          "name": "PI",
+          "label": "proof it arrived intact",
+          "start": 88,
+          "len": 24,
+          "value": "pass",
+          "meaning": "a checksum of the message itself"
+        }
+      ],
+      "kind": "Speed and direction",
+      "result": [
+        {
+          "k": "Ground speed",
+          "v": "430 knots"
+        },
+        {
+          "k": "Track",
+          "v": "252\u00b0 (compass)"
+        },
+        {
+          "k": "Climb rate",
+          "v": "+2,304 ft/min"
+        }
+      ]
+    }
+  ]
+}

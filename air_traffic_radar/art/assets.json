@@ -1,0 +1,476 @@
+{
+  "schema": 1,
+  "_readme": [
+    "The aircraft picture catalogue. Data only, no code.",
+    "",
+    "Three tables. FAMILIES groups the many ICAO type codes that share one",
+    "airframe shape, so a 737-700, a 737-900 and a MAX 8 all resolve to one",
+    "picture. ASSETS lists the pictures we actually have, each tagged with",
+    "its family and the airline it is painted in. SHAPES is the last resort",
+    "when we have nothing for the family at all.",
+    "",
+    "Adding an aircraft is one entry in `assets`. Adding a new type code is",
+    "one string in a family's `types` list. Nothing in Python changes.",
+    "",
+    "An asset may also carry its own `types` list. A family is a drawing, not",
+    "an aeroplane: A320 and A321 share family `a320`, so when an airline has",
+    "distinct art for both, the longer one claims A321/A21N and the other",
+    "stays the family default. Two defaults for one airline and family is a",
+    "load-time error, because it used to be a silent overwrite.",
+    "",
+    "The Air Canada set is drawn true to scale: 12.6 to 13.2 px per metre",
+    "across nine airframes, one deliberate common scale. The display renders",
+    "fit-to-frame so that information is unused, but it is there if the size",
+    "cue is ever wanted.",
+    "",
+    "Files live in the top-level aircraft/ folder (AirCanada/AC_A220.png and",
+    "so on), the same set the hardware desk-radar mock is built from; `file`",
+    "is relative to it. JZA (Jazz, Air Canada Express) and WEN (WestJet",
+    "Encore) fly in their mainline partner's paint, so they share its pictures.",
+    "Rouge (ROU) and multi-partner regionals (RPA, SKW, ...) deliberately map",
+    "to nothing: their paint is not one of these pictures."
+  ],
+
+  "families": {
+    "b737": {
+      "name": "Boeing 737",
+      "shape": "narrowbody",
+      "types": ["B731","B732","B733","B734","B735","B736","B737","B738","B739",
+                "B73G","B73H","B73J","B37M","B38M","B39M","B3XM"]
+    },
+    "a320": {
+      "name": "Airbus A320 family",
+      "shape": "narrowbody",
+      "types": ["A318","A319","A320","A321","A19N","A20N","A21N"]
+    },
+    "b777": {
+      "name": "Boeing 777",
+      "shape": "widebody",
+      "types": ["B772","B773","B77L","B77W","B778","B779"]
+    },
+    "b787": {
+      "name": "Boeing 787",
+      "shape": "widebody",
+      "types": ["B788","B789","B78X"]
+    },
+    "b767": {
+      "name": "Boeing 767",
+      "shape": "widebody",
+      "types": ["B762","B763","B764","B76F"]
+    },
+    "a330": {
+      "name": "Airbus A330",
+      "shape": "widebody",
+      "types": ["A332","A333","A338","A339"]
+    },
+    "a350": {
+      "name": "Airbus A350",
+      "shape": "widebody",
+      "types": ["A359","A35K"]
+    },
+    "e190": {
+      "name": "Embraer E-Jet",
+      "shape": "regionaljet",
+      "types": ["E170","E75L","E75S","E190","E195","E290","E295"]
+    },
+    "crj": {
+      "name": "Bombardier CRJ",
+      "shape": "regionaljet",
+      "types": ["CRJ1","CRJ2","CRJ7","CRJ9","CRJX"]
+    },
+    "dh8d": {
+      "name": "De Havilland Dash 8",
+      "shape": "turboprop",
+      "types": ["DH8A","DH8B","DH8C","DH8D"]
+    },
+    "a220": {
+      "name": "Airbus A220",
+      "shape": "narrowbody",
+      "types": ["BCS1","BCS3","A221","A223"]
+    }
+  },
+
+  "shapes": {
+    "narrowbody":  "generic_narrowbody",
+    "widebody":    "generic_widebody",
+    "regionaljet": "generic_regionaljet",
+    "turboprop":   "generic_turboprop"
+  },
+
+  "assets": {
+    "bcs3_aca": {
+      "file": "AirCanada/AC_A220.png",
+      "family": "a220",
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Airbus A220-300, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a320_aca": {
+      "file": "AirCanada/AC_A320.png",
+      "family": "a320",
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Airbus A320, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a321_aca": {
+      "file": "AirCanada/AC_A321.png",
+      "family": "a320",
+      "types": ["A321", "A21N"],
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Airbus A321, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a333_aca": {
+      "file": "AirCanada/AC_A330.png",
+      "family": "a330",
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Airbus A330-300, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b38m_aca": {
+      "file": "AirCanada/AC_B737.png",
+      "family": "b737",
+      "operators": ["ACA", "ROU"],
+      "airline": "Air Canada",
+      "notes": "Rouge's 737 MAX fleet wears mainline Air Canada paint, so ROU shares it. Boeing 737 MAX 8, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b77w_aca": {
+      "file": "AirCanada/AC_B777.png",
+      "family": "b777",
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Boeing 777-300ER, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b789_aca": {
+      "file": "AirCanada/AC_B787.png",
+      "family": "b787",
+      "operators": ["ACA"],
+      "airline": "Air Canada",
+      "notes": "Boeing 787-9, 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "crj9_aca": {
+      "file": "AirCanada/AC_CRJ.png",
+      "family": "crj",
+      "operators": ["ACA", "JZA"],
+      "airline": "Air Canada",
+      "normalize": {"faces": "right", "wordmarks": [[0.10, 0.50, 0.45, 0.74]]},
+      "notes": "T-tail: the end-mass check reads backwards on this airframe, so facing is pinned. Box widened past the generic one to take in EXPRESS, which sits on a second line and was being left mirrored",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "dh8d_aca": {
+      "file": "AirCanada/AC_DH8.png",
+      "family": "dh8d",
+      "operators": ["ACA", "JZA"],
+      "airline": "Air Canada",
+      "normalize": {"wordmarks": [[0.13, 0.52, 0.46, 0.76]]},
+      "notes": "Turboprop: narrowed to clear the nacelle. Covers AIR CANADA and EXPRESS, which sit on two lines. De Havilland Dash 8-400 (Jazz), 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "e75_aca": {
+      "file": "AirCanada/AC_E75.png",
+      "family": "e190",
+      "operators": ["ACA", "JZA"],
+      "airline": "Air Canada",
+      "notes": "Embraer E175, Air Canada Express (Jazz), 2017-present livery",
+      "source": {"origin": "Models/AC true-scale sheet, 12.6-13.2 px/m across the fleet",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b738_wja": {
+      "file": "WestJet/WJ_B737.png",
+      "family": "b737",
+      "operators": ["WJA"],
+      "airline": "WestJet",
+      "notes": "Boeing 737. Source art faces left already",
+      "source": {"origin": "Models/WestJet, per-aircraft scale (not a common-scale sheet)",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b789_wja": {
+      "file": "WestJet/WJ_B787.png",
+      "family": "b787",
+      "operators": ["WJA"],
+      "airline": "WestJet",
+      "notes": "Boeing 787-9. Source art faces left already",
+      "source": {"origin": "Models/WestJet, per-aircraft scale (not a common-scale sheet)",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "dh8d_wja": {
+      "file": "WestJet/WJ_DH8.png",
+      "family": "dh8d",
+      "operators": ["WJA", "WEN"],
+      "airline": "WestJet",
+      "normalize": {"wordmarks": [[0.16, 0.49, 0.33, 0.63]]},
+      "notes": "Turboprop: the generic box reaches the nacelle, which sits at upper-fuselage height on a Dash 8 and gets duplicated when mirrored. Narrowed to the titles. De Havilland Dash 8-400 (Encore). Source art faces left already",
+      "source": {"origin": "Models/WestJet, per-aircraft scale (not a common-scale sheet)",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "dh8d_ptr": {
+      "file": "Porter/PTR_DH8.png",
+      "family": "dh8d",
+      "operators": ["PTR", "POE"],
+      "airline": "Porter Airlines",
+      "notes": "De Havilland Dash 8-400. Porter files the turboprops as PTR and the jets as POE; both are listed so neither half of the fleet misses",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "e295_ptr": {
+      "file": "Porter/PTR_E195.png",
+      "family": "e190",
+      "operators": ["PTR", "POE"],
+      "airline": "Porter Airlines",
+      "notes": "Embraer E195-E2",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a320_dal": {
+      "file": "Delta/DAL_A320.png",
+      "family": "a320",
+      "operators": ["DAL"],
+      "airline": "Delta Air Lines",
+      "notes": "Airbus A320 family",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b737_dal": {
+      "file": "Delta/DAL_B737.png",
+      "family": "b737",
+      "operators": ["DAL"],
+      "airline": "Delta Air Lines",
+      "notes": "Boeing 737",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "crj9_dal": {
+      "file": "Delta/DAL_CRJ900.png",
+      "family": "crj",
+      "operators": ["DAL", "EDV"],
+      "airline": "Delta Air Lines",
+      "notes": "Bombardier CRJ900. Endeavor (EDV) flies only as Delta Connection, so it wears this paint",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a321_rou": {
+      "file": "AirCanada/ACR_A321.png",
+      "family": "a320",
+      "operators": ["ROU"],
+      "airline": "Air Canada Rouge",
+      "notes": "Airbus A321. Rouge's own paint, so it stands in for their A319/A320 too, and never for mainline Air Canada",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a321_tsc": {
+      "file": "AirTransat/TS_A321.png",
+      "family": "a320",
+      "operators": ["TSC"],
+      "airline": "Air Transat",
+      "notes": "Airbus A321neo",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a330_tsc": {
+      "file": "AirTransat/TS_A330.png",
+      "family": "a330",
+      "operators": ["TSC"],
+      "airline": "Air Transat",
+      "notes": "Airbus A330",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b737_asa": {
+      "file": "Alaska/AS_B737.png",
+      "family": "b737",
+      "operators": ["ASA"],
+      "airline": "Alaska Airlines",
+      "notes": "Boeing 737",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b737_aal": {
+      "file": "American/AA_B737.png",
+      "family": "b737",
+      "operators": ["AAL"],
+      "airline": "American Airlines",
+      "notes": "Boeing 737",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "e175_aal": {
+      "file": "American/AA_E175.png",
+      "family": "e190",
+      "operators": ["AAL", "ENY"],
+      "airline": "American Airlines",
+      "notes": "Embraer E175. Envoy (ENY) flies only as American Eagle, so it wears this paint",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b777_baw": {
+      "file": "British/BA_B777.png",
+      "family": "b777",
+      "operators": ["BAW"],
+      "airline": "British Airways",
+      "notes": "Boeing 777",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b787_baw": {
+      "file": "British/BA_B787.png",
+      "family": "b787",
+      "operators": ["BAW"],
+      "airline": "British Airways",
+      "notes": "Boeing 787",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a350_cpa": {
+      "file": "Cathay/CX_A350.png",
+      "family": "a350",
+      "operators": ["CPA"],
+      "airline": "Cathay Pacific",
+      "notes": "Airbus A350",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a220_dal": {
+      "file": "Delta/DAL_A220.png",
+      "family": "a220",
+      "operators": ["DAL"],
+      "airline": "Delta Air Lines",
+      "notes": "Airbus A220",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a330_dal": {
+      "file": "Delta/DAL_A330.png",
+      "family": "a330",
+      "operators": ["DAL"],
+      "airline": "Delta Air Lines",
+      "notes": "Airbus A330",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b737_fle": {
+      "file": "Flair/FLE_B737.png",
+      "family": "b737",
+      "operators": ["FLE"],
+      "airline": "Flair Airlines",
+      "notes": "Boeing 737 MAX 8",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b737_ice": {
+      "file": "Iceland/FI_B737.png",
+      "family": "b737",
+      "operators": ["ICE"],
+      "airline": "Icelandair",
+      "notes": "Boeing 737 MAX",
+      "source": {"origin": "user-supplied illustration, aircraft/ folder",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "a319_ual": {
+      "file": "United/UA_A319.png",
+      "family": "a320",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Airbus A319. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b738_ual": {
+      "file": "United/UA_B737.png",
+      "family": "b737",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Boeing 737. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b772_ual": {
+      "file": "United/UA_777.png",
+      "family": "b777",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Boeing 777. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "b789_ual": {
+      "file": "United/UA_B787.png",
+      "family": "b787",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Boeing 787. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "crj7_ual": {
+      "file": "United/UA_CRJ.png",
+      "family": "crj",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Bombardier CRJ700. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    },
+    "e75l_ual": {
+      "file": "United/UA_E170.png",
+      "family": "e190",
+      "operators": ["UAL"],
+      "airline": "United Airlines",
+      "notes": "Embraer E175. One drawing serves every variant in the family",
+      "source": {"origin": "Models/United AVIF on a white plate, background removed by tools/cutout_illustration.py",
+                 "licence": "UNVERIFIED -- personal non-commercial use; assets gitignored",
+                 "verify": true}
+    }
+  }
+}
